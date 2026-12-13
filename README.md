@@ -47,8 +47,10 @@ the formalizable corpus. What lies beyond that totality is not denied. It is not
 Within this bound, *All things* is identified with the totality of numbers, $`\mathbb{C}`$.
 This totality is closed: it is complete, so no limit leads out of it, and it is algebraically
 closed, so no polynomial equation leads out of it. The literal extension of 萬物, ten thousand
-things, is a strictly weaker requirement and is met separately (Theorem 4). The complement of
-$`\mathbb{C}`$ is treated in Section 5.
+things, is a strictly weaker requirement and is met separately (Theorem 4). The identification
+is not a restriction on the method: the positing of a unit may be repeated, and a further posit
+extends the totality by a further axis (Theorem 5). What is generated under no such extension is
+treated in Section 5.
 
 ### Proposition B. The conjecture is a single proposition.
 
@@ -169,7 +171,15 @@ $`\mathrm{Dao}'\ \text{生}\ \mathrm{One}`$.**
 
 **Remark.** The bound is not sharp.
 
-### Corollary 5 (Composition)
+### Theorem 5 (Further axes)
+
+**The positing of a unit is repeatable.** If a third unit $`j`$ is posited, the same four
+operations, applied to the units $`1, i, j`$, generate $`\mathbb{H}`$, the totality of
+quaternions. The unit $`j`$ is not generated from $`1`$ and $`i`$.
+
+**Remark.** The third axis is obtained at the cost of commutativity: $`ij\neq ji`$.
+
+### Corollary 6 (Composition)
 
 One 生 All things, and Dao 生 All things for every Dao.
 
@@ -189,6 +199,8 @@ One 生 All things, and Dao 生 All things for every Dao.
 | **Necessity of the second unit** | $`1`$ alone generates exactly $`\mathbb{R}`$ | `one_axis`, `I_not_from_one` |
 | **Necessity of each operation** | the axioms of the reading admit a model | `verse42` |
 | **Literal bound** | $`10\,000`$ distinct numbers are generated | `ten_thousand_things` |
+| **Further axes** | units $`1, i, j`$ generate $`\mathbb{H}`$; $`j`$ is not generated from $`1, i`$ | `three_axes`, `j_not_from_one_i` |
+| Cost of the third axis | $`ij\neq ji`$ | `price_of_the_third_axis` |
 | Composition | One 生 All things; Dao 生 All things | `one_all`, `dao_all` |
 
 ---
@@ -207,8 +219,9 @@ work as in all formal verification. The formal statement and the proof have the 
 Proposition C and is the strongest available form of the result: a proof that used a property
 of the Dao would establish the conjecture only for Daos having that property.
 
-**The complement of $`\mathbb{C}`$.** Every complex number is generated. No object outside
-$`\mathbb{C}`$ is generated. The existence of such objects is neither asserted nor denied.
+**The complement.** Every complex number is generated and, upon a third posit, every
+quaternion. No other object is generated. The existence of other objects is neither asserted
+nor denied.
 
 **Uniqueness.** The formalization is not claimed to be unique. A different formal statement is
 a different theorem. It is claimed that the present statement is explicit, and that under it
@@ -239,6 +252,8 @@ development, with definitions and proofs:
 
 - [`Dao42/Conjecture.lean`](Dao42/Conjecture.lean) — the conjecture (`dao_de_jing_42`),
   invariance under the Dao, the literal bound.
+- [`Dao42/FurtherAxes.lean`](Dao42/FurtherAxes.lean) — the third unit $`j`$ and the
+  quaternions.
 - [`Dao42/Basic.lean`](Dao42/Basic.lean) — the four operations, the axioms of the reading, the
   model on $`\mathbb{C}`$, necessity (`verse42`).
 - [`Dao42/UseCases.lean`](Dao42/UseCases.lean) — rigidity, the symmetry

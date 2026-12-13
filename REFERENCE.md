@@ -26,6 +26,7 @@ standard ones. This is the technical companion to the article in [`README.md`](R
 |---|---|
 | [`Dao42/Basic.lean`](Dao42/Basic.lean) | the axioms, the model, Theorems 1 and 2 (the compact core) |
 | [`Dao42/Conjecture.lean`](Dao42/Conjecture.lean) | the conjecture in four lines, `dao_de_jing_42` (see the article) |
+| [`Dao42/FurtherAxes.lean`](Dao42/FurtherAxes.lean) | a third posited unit $`j`$: the same operations produce the quaternions |
 | [`Dao42/UseCases.lean`](Dao42/UseCases.lean) | Theorems 3 and 4 |
 | [`Dao42/Supplement.lean`](Dao42/Supplement.lean) | the standard theorems S1–S9 behind the reading |
 
@@ -274,7 +275,7 @@ Lean `v4.36.0` and Mathlib `v4.36.0` are pinned in `lean-toolchain` and `lake-ma
 
 ```sh
 lake exe cache get   # download prebuilt Mathlib
-lake build           # checks all four files
+lake build           # checks all five files
 ```
 
 To see what a theorem rests on, add `#print axioms Dao42.verse42` to any file that imports
