@@ -294,7 +294,12 @@ development, with definitions and proofs:
 - **Cauchy's functional equation**, without a separate passage from the integers to the
   rationals to the reals;
 - the classical theorems underlying the reading: a single generator for addition against
-  infinitely many primes for multiplication, unique factorization, and Ostrowski's theorem.
+  infinitely many primes for multiplication, unique factorization, and Ostrowski's theorem;
+- apart from the model, a line whose **punctuation is disputed**: the second line of chapter 1,
+  無名天地之始有名萬物之母, written as a formula under each of its two punctuations. The two
+  formulas have nothing in common beyond the two things spoken of. Whether they agree,
+  conflict or are independent is decided by an assumption linking them, and that assumption is
+  not in the text.
 
 ---
 
@@ -314,6 +319,8 @@ development, with definitions and proofs:
   the two strict orders.
 - [`Dao42/Turning.lean`](Dao42/Turning.lean) — turns of the quaternions, the twin reached by
   turning.
+- [`Dao42/Chapter1.lean`](Dao42/Chapter1.lean) — the second line of chapter 1 under its two
+  punctuations. It imports none of the other files.
 - [`REFERENCE.md`](REFERENCE.md), [`reference.pdf`](reference.pdf) — the technical reference.
 - [`Proof-of-the-Dao-De-Jing-42-Conjecture.pdf`](Proof-of-the-Dao-De-Jing-42-Conjecture.pdf) —
   this article, typeset.

@@ -31,6 +31,7 @@ standard ones. This is the technical companion to the article in [`README.md`](R
 | [`Dao42/Supplement.lean`](Dao42/Supplement.lean) | the standard theorems S1–S9 behind the reading |
 | [`Dao42/Order.lean`](Dao42/Order.lean) | Proposition 2.1: the eight combinations of steps, casting last |
 | [`Dao42/Turning.lean`](Dao42/Turning.lean) | Proposition 3.2: on three axes the twin is reached by turning |
+| [`Dao42/Chapter1.lean`](Dao42/Chapter1.lean) | the appendix: one line of chapter 1 under its two punctuations |
 
 ## 1. The reading
 
@@ -311,8 +312,8 @@ restated in these files, to keep their imports light.
 ## 6. What is and is not claimed
 
 - **The mathematics is proved; the reading is a choice.** Lean checks Lemmas 0 and 1, Theorems
-  1–4, Propositions 2.1 and 3.2, and S1–S9. It cannot check that this is what the verse means.
-  The reading is exactly Definitions 1–3, and anyone can inspect them.
+  1–4, Propositions 2.1 and 3.2, S1–S9, and P1–P6 of the appendix. It cannot check that this is
+  what the verse means. The reading is exactly Definitions 1–3, and anyone can inspect them.
 - **The interpretation is an axiom system, not an assumption.** In Lean the axioms are the
   fields of the structure `Dao42.Verse`, in the sense of "the group axioms". The theorem
   `verse42` constructs a model, so nothing is postulated with the `axiom` keyword, and
@@ -325,6 +326,8 @@ restated in these files, to keep their imports light.
   packaging: one inductive definition from which the standard facts follow uniformly.
 - **Proposition 3.2 constructs a path and classifies nothing.** It is not proved here that
   every symmetry of the steps on $`\mathbb{H}`$ is a rotation.
+- **Chapter 1 is compared, not modelled.** The appendix compares two ways of writing one line.
+  It gives no model of chapter 1, and it does not say which punctuation is right.
 
 ## 7. Correspondence with the Lean files
 
@@ -343,6 +346,14 @@ restated in these files, to keep their imports light.
 | Proposition 2.1, the table | `one_iff`, `ratio_iff`, `two_iff`, `three_iff`, `oneCast_iff`, `ratioCast_iff`, `twoCast_iff` |
 | Proposition 2.1, the orders | `cast_must_be_last`, `road_differ_first`, `road_ratio_first`, `fourUnits_eq` |
 | Proposition 3.2 | `turn`, `turn_respects`, `continuous_turn`, `turn_zero`, `turn_pi_plane`, `twin_by_turning`, `star_not_respects_ratio` |
+| Definition 5 | `Core`, `SigA`, `SigB`, `ReadingA`, `ReadingB` |
+| P1, P2 | `readingA_free`, `readingA_allows_one`, `readingB_separates`, `readingB_possible_iff` |
+| P3 | `Joint`, `independent` |
+| P4 | `PlainBridge`, `plain_bridge_clash`, `plain_bridge_possible` |
+| P5 | `WuIsNoName`, `nameless_iff_only_wu`, `wu_is_no_name_agree`, `wu_is_no_name_possible`, `no_way_back` |
+| P6 | `SigB'`, `ReadingB'`, `readingB'_free` |
+
+The names for the appendix are in the namespace `Dao1`. All the others are in `Dao42`.
 
 ## 8. Building
 
@@ -350,8 +361,85 @@ Lean `v4.36.0` and Mathlib `v4.36.0` are pinned in `lean-toolchain` and `lake-ma
 
 ```sh
 lake exe cache get   # download prebuilt Mathlib
-lake build           # checks all seven files
+lake build           # checks all eight files
 ```
 
 To see what a theorem rests on, add `#print axioms Dao42.verse42` to any file that imports
 `Dao42`.
+
+## Appendix. A line with two punctuations: chapter 1
+
+Sections 1–5 read four lines of chapter 42. We know of no dispute about how those lines are
+punctuated, so there the only freedom is in the modelling. The second line of chapter 1 is
+different. The text has no punctuation,
+
+> 無名天地之始有名萬物之母
+
+and it is read in two ways, both attested in the commentaries.
+
+- **Reading A.** 無，名天地之始；有，名萬物之母。 *Non-being (無) names the beginning of heaven
+  and earth; being (有) names the mother of all things.*
+- **Reading B.** 無名，天地之始；有名，萬物之母。 *The nameless is the beginning of heaven and
+  earth; the named is the mother of all things.*
+
+The choice has to be made before any modelling starts. This appendix writes each reading as a
+formula and asks how the two formulas are related. It does not model chapter 1 in numbers, it
+does not say which punctuation is right, and it uses nothing from Sections 2–5. The Lean file
+is [`Dao42/Chapter1.lean`](Dao42/Chapter1.lean), which imports none of the other files.
+
+**Definition 5 (two vocabularies).** Fix a set $`T`$ of things and two elements of it: $`b`$,
+the beginning of heaven and earth (天地之始), and $`m`$, the mother of all things (萬物之母).
+
+- *Reading A* adds two elements $`w,y\in T`$, for 無 and 有, and a relation
+  $`\nu\subseteq T\times T`$, where $`\nu(n,x)`$ says that $`n`$ names $`x`$. The reading is
+  $`\nu(w,b)\wedge\nu(y,m)`$.
+- *Reading B* adds one subset $`P\subseteq T`$, the named things. The reading is
+  $`b\notin P\wedge m\in P`$.
+
+The two formulas have $`b`$ and $`m`$ in common and nothing else. Whether the readings are
+equivalent cannot even be asked until something relates $`\nu`$ to $`P`$.
+
+**What each reading says about the two things.**
+
+- **P1** (`readingA_free`, `readingA_allows_one`). Reading A puts no condition on $`b`$ and
+  $`m`$: for every $`(T,b,m)`$ there are $`w,y,\nu`$ for which it holds. It is consistent with
+  $`b=m`$ and $`w\neq y`$, one thing under two names.
+- **P2** (`readingB_separates`, `readingB_possible_iff`). Reading B implies $`b\neq m`$, since
+  $`b\notin P`$ and $`m\in P`$. Conversely, if $`b\neq m`$ then $`P=\{m\}`$ makes it hold. So
+  reading B can be added to $`(T,b,m)`$ if and only if $`b\neq m`$.
+
+Written this way, reading B separates the beginning from the mother and reading A does not.
+
+**The two readings side by side.** Take both vocabularies over the same $`(T,b,m)`$. The
+relation between the readings depends on what is assumed to link $`\nu`$ and $`P`$.
+
+| Linking assumption | Relation between the readings | |
+|---|---|---|
+| none | independent | P3 |
+| $`x\in P\iff\exists n,\ \nu(n,x)`$: to be named is to have a name | A refutes B | P4 |
+| $`x\in P\iff\exists n\neq w,\ \nu(n,x)`$: 無 does not count as a name | A implies B under two side conditions; B does not imply A | P5 |
+
+- **P3** (`independent`). With no linking assumption, each of the four combinations of reading
+  A true or false and reading B true or false has a model on two points.
+- **P4** (`plain_bridge_clash`, `plain_bridge_possible`). Under the first assumption reading A
+  implies that reading B fails: $`\nu(w,b)`$ gives $`b\in P`$. Calling the beginning 無 gives
+  it a name. The assumption and reading A have a common model, so the statement is not vacuous.
+- **P5** (`nameless_iff_only_wu`, `wu_is_no_name_agree`, `wu_is_no_name_possible`,
+  `no_way_back`). Under the second assumption, $`b\notin P`$ if and only if nothing other than
+  $`w`$ names $`b`$. So if nothing other than $`w`$ names $`b`$, and $`y\neq w`$, then reading
+  A implies reading B. These hypotheses have a common model. The converse fails: there is a
+  model of the assumption in which reading B holds and reading A does not.
+
+**Reading B with two objects.**
+
+- **P6** (`readingB'_free`). Reading B can also be written with 無名 and 有名 as two elements
+  $`a,c\in T`$, as $`a=b\wedge c=m`$. For every $`(T,b,m)`$ there are such $`a`$ and $`c`$. In
+  this form the reading says nothing until something relates $`a`$ to namelessness.
+
+**Conclusion.** Whether the two punctuations agree, conflict or are independent is decided by
+the linking assumption, and the linking assumption is not in the text.
+
+**Remark (the statements are a choice).** Definition 5 is one way of writing each reading, and
+the two linking assumptions are two among many. The header of
+[`Dao42/Chapter1.lean`](Dao42/Chapter1.lean) records where the two vocabularies come from. As in
+Section 6, Lean checks P1–P6 and cannot check that Definition 5 is what the line means.
