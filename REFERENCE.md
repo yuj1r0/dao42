@@ -29,6 +29,9 @@ standard ones. This is the technical companion to the article in [`README.md`](R
 | [`Dao42/FurtherAxes.lean`](Dao42/FurtherAxes.lean) | a third posited unit $`j`$: the same operations produce the quaternions |
 | [`Dao42/UseCases.lean`](Dao42/UseCases.lean) | Theorems 3 and 4 |
 | [`Dao42/Supplement.lean`](Dao42/Supplement.lean) | the standard theorems S1–S9 behind the reading |
+| [`Dao42/Order.lean`](Dao42/Order.lean) | Proposition 2.1: the eight combinations of steps, casting last |
+| [`Dao42/Turning.lean`](Dao42/Turning.lean) | Proposition 3.2: on three axes the twin is reached by turning |
+| [`Dao42/Chapter1.lean`](Dao42/Chapter1.lean) | the appendix: one line of chapter 1 under its two punctuations |
 
 ## 1. The reading
 
@@ -139,6 +142,47 @@ positing $`i`$ turns the line into the plane.
 only Gaussian integers are produced (`product_not_enough`). Ratio stands to multiplication as
 difference stands to addition, and Lemma 1 recovers each operation from its comparison form.
 
+**Proposition 2.1 (the order of the steps).** Keep the posit $`\{1,i\}`$ and switch each of
+difference, coupling and casting on or off. The eight step systems produce:
+
+| Difference | Coupling | Casting off | Casting on |
+|---|---|---|---|
+| off | off | $`\{1,i\}`$ | $`\{1,i\}`$ |
+| off | on | $`\{1,-1,i,-i\}`$ | $`\{1,-1,i,-i\}`$ |
+| on | off | $`\mathbb{Z}[i]`$ | $`\mathbb{Z}[i]`$ |
+| on | on | $`\mathbb{Q}(i)`$ | $`\mathbb{C}`$ |
+
+In the first three rows the two columns are equal. Casting produces a new number only when
+difference and coupling are both on.
+
+*Proof.* For $`\subseteq`$: each of $`\{1,i\}`$, $`\{1,-1,i,-i\}`$ and $`\mathbb{Z}[i]`$ is a
+closed subset of $`\mathbb{C}`$, contains the posit, and is preserved by the difference or the
+coupling that is on in its row. Being closed, it is preserved by casting as well. The set
+$`\mathbb{Q}(i)`$ is the invariant of Theorem 2. For $`\supseteq`$: $`-i=1/i`$ and
+$`-1=(-i)/i`$ give the second row. $`0=1-1`$, $`-x=0-x`$ and $`x+y=x-(0-y)`$ give every
+$`a+bi`$ with $`a,b\in\mathbb{Z}`$. With coupling also on, $`xy=x/(1/y)`$ and ratios of integers
+give every $`a+bi`$ with $`a,b\in\mathbb{Q}`$. The last entry is Theorem 1. $`\square`$
+
+Theorem 2 says that no step can be dropped. Proposition 2.1 says in addition that casting
+cannot come earlier. The three steps can be switched on in six orders. In four of them some
+step produces nothing: casting first (two orders), casting after difference alone, and casting
+after coupling alone. In the other two every step produces a new number:
+
+| Order | New number at each step |
+|---|---|
+| difference, coupling, casting | $`0`$, $`1/2`$, $`\sqrt2`$ |
+| coupling, difference, casting | $`-i`$, $`0`$, $`\sqrt2`$ |
+
+The first is the order of the verse. Difference and coupling can be exchanged, and casting is
+last in both (`cast_must_be_last`, `road_differ_first`, `road_ratio_first`). The count over the
+six orders is read off from these three statements. It is not a separate Lean theorem.
+
+Two further remarks. The four numbers produced by coupling alone are exactly the Gaussian
+integers on the unit circle (`fourUnits_eq`): the numbers that satisfy both of the first two
+invariants in the table of Theorem 2. And read in reverse, the proposition is about giving
+steps up: a descent from $`\mathbb{C}`$ in which every step given up loses a number has to give
+up casting first.
+
 ## 4. Use cases: the machine as a proof principle
 
 **Definition 4.** Let $`S`$ and $`T=(U',\delta',\kappa',\Lambda')`$ be step systems on $`N`$
@@ -174,6 +218,33 @@ With the single unit $`1`$ there is no freedom and the line has no symmetry. Wit
 unit there is one choice, $`i`$ or $`-i`$, and exactly one symmetry. Respect for casting, that
 is continuity, cannot be omitted: without it $`\mathbb{C}`$ has many other field automorphisms
 (a classical consequence of the axiom of choice, not formalized here).
+
+**Proposition 3.2 (the twin on three axes).** Take the four steps on the quaternions with the
+units $`1,i,j`$ posited, as in [`Dao42/FurtherAxes.lean`](Dao42/FurtherAxes.lean). For real
+$`\theta`$ put $`u_\theta=\cos(\theta/2)+\sin(\theta/2)\,j`$ and
+$`T_\theta(x)=u_\theta\,x\,u_\theta^{-1}`$. Then
+
+1. every $`T_\theta`$ respects the steps, and $`T_\theta(1)=1`$;
+2. for every $`x`$ the map $`\theta\mapsto T_\theta(x)`$ is continuous;
+3. $`T_0`$ is the identity;
+4. $`T_\pi(a+bi)=a-bi`$ for all real $`a`$ and $`b`$.
+
+*Proof.* $`u_\theta\neq 0`$, because $`\cos^2(\theta/2)+\sin^2(\theta/2)=1`$. For a nonzero
+quaternion $`u`$ the map $`x\mapsto uxu^{-1}`$ preserves differences and ratios, is continuous,
+and fixes $`1`$. This is (1). The quaternion $`u_\theta`$ depends continuously on $`\theta`$,
+which gives (2). Finally $`u_0=1`$ and $`u_\pi=j`$, and $`j\,i\,j^{-1}=-i`$. $`\square`$
+
+By Corollary 3.1 the plane of $`1`$ and $`i`$ has two symmetries, the identity and the twin,
+and nothing between them. By (4) the map $`T_\pi`$ restricted to that plane is the twin. So
+once the third unit is posited, the identity and the twin are the two ends of one continuous
+family of symmetries.
+
+This is the other side of `price_of_the_third_axis`. The third axis costs commutativity, and
+it is because $`ux\neq xu`$ that $`x\mapsto uxu^{-1}`$ is not the identity.
+
+Quaternion conjugation is not a symmetry of the steps. It reverses products, so it does not
+respect ratio: $`\overline{i/j}\neq\overline{i}/\overline{j}`$ (`star_not_respects_ratio`). On
+three axes the twin extends as a turn and not as conjugation.
 
 **Theorem 4 (Cauchy's functional equation).** Let $`f:\mathbb{C}\to\mathbb{C}`$ be continuous
 and additive, $`f(x+y)=f(x)+f(y)`$. The set of scalars that $`f`$ commutes with,
@@ -241,8 +312,8 @@ restated in these files, to keep their imports light.
 ## 6. What is and is not claimed
 
 - **The mathematics is proved; the reading is a choice.** Lean checks Lemmas 0 and 1, Theorems
-  1–4 and S1–S9. It cannot check that this is what the verse means. The reading is exactly
-  Definitions 1–3, and anyone can inspect them.
+  1–4, Propositions 2.1 and 3.2, S1–S9, and P1–P6 of the appendix. It cannot check that this is
+  what the verse means. The reading is exactly Definitions 1–3, and anyone can inspect them.
 - **The interpretation is an axiom system, not an assumption.** In Lean the axioms are the
   fields of the structure `Dao42.Verse`, in the sense of "the group axioms". The theorem
   `verse42` constructs a model, so nothing is postulated with the `axiom` keyword, and
@@ -253,6 +324,10 @@ restated in these files, to keep their imports light.
   of $`\mathbb{Q}`$ and are not produced by the model, whose casting is the usual limit.
 - **The theorems are classical.** Nothing here is new mathematics. What is new is the
   packaging: one inductive definition from which the standard facts follow uniformly.
+- **Proposition 3.2 constructs a path and classifies nothing.** It is not proved here that
+  every symmetry of the steps on $`\mathbb{H}`$ is a rotation.
+- **Chapter 1 is compared, not modelled.** The appendix compares two ways of writing one line.
+  It gives no model of chapter 1, and it does not say which punctuation is right.
 
 ## 7. Correspondence with the Lean files
 
@@ -268,6 +343,17 @@ restated in these files, to keep their imports light.
 | Definition 4, Theorem 3 | `Respects`, `rigidity` |
 | Corollary 3.1 | `id_or_conj`, `fixes_real` |
 | Theorem 4 | `homogeneous_of_produced`, `cauchy`, `linear_of_commutes_I` |
+| Proposition 2.1, the table | `one_iff`, `ratio_iff`, `two_iff`, `three_iff`, `oneCast_iff`, `ratioCast_iff`, `twoCast_iff` |
+| Proposition 2.1, the orders | `cast_must_be_last`, `road_differ_first`, `road_ratio_first`, `fourUnits_eq` |
+| Proposition 3.2 | `turn`, `turn_respects`, `continuous_turn`, `turn_zero`, `turn_pi_plane`, `twin_by_turning`, `star_not_respects_ratio` |
+| Definition 5 | `Core`, `SigA`, `SigB`, `ReadingA`, `ReadingB` |
+| P1, P2 | `readingA_free`, `readingA_allows_one`, `readingB_separates`, `readingB_possible_iff` |
+| P3 | `Joint`, `independent` |
+| P4 | `PlainBridge`, `plain_bridge_clash`, `plain_bridge_possible` |
+| P5 | `WuIsNoName`, `nameless_iff_only_wu`, `wu_is_no_name_agree`, `wu_is_no_name_possible`, `no_way_back` |
+| P6 | `SigB'`, `ReadingB'`, `readingB'_free` |
+
+The names for the appendix are in the namespace `Dao1`. All the others are in `Dao42`.
 
 ## 8. Building
 
@@ -275,8 +361,85 @@ Lean `v4.36.0` and Mathlib `v4.36.0` are pinned in `lean-toolchain` and `lake-ma
 
 ```sh
 lake exe cache get   # download prebuilt Mathlib
-lake build           # checks all five files
+lake build           # checks all eight files
 ```
 
 To see what a theorem rests on, add `#print axioms Dao42.verse42` to any file that imports
 `Dao42`.
+
+## Appendix. A line with two punctuations: chapter 1
+
+Sections 1–5 read four lines of chapter 42. We know of no dispute about how those lines are
+punctuated, so there the only freedom is in the modelling. The second line of chapter 1 is
+different. The text has no punctuation,
+
+> 無名天地之始有名萬物之母
+
+and it is read in two ways, both attested in the commentaries.
+
+- **Reading A.** 無，名天地之始；有，名萬物之母。 *Non-being (無) names the beginning of heaven
+  and earth; being (有) names the mother of all things.*
+- **Reading B.** 無名，天地之始；有名，萬物之母。 *The nameless is the beginning of heaven and
+  earth; the named is the mother of all things.*
+
+The choice has to be made before any modelling starts. This appendix writes each reading as a
+formula and asks how the two formulas are related. It does not model chapter 1 in numbers, it
+does not say which punctuation is right, and it uses nothing from Sections 2–5. The Lean file
+is [`Dao42/Chapter1.lean`](Dao42/Chapter1.lean), which imports none of the other files.
+
+**Definition 5 (two vocabularies).** Fix a set $`T`$ of things and two elements of it: $`b`$,
+the beginning of heaven and earth (天地之始), and $`m`$, the mother of all things (萬物之母).
+
+- *Reading A* adds two elements $`w,y\in T`$, for 無 and 有, and a relation
+  $`\nu\subseteq T\times T`$, where $`\nu(n,x)`$ says that $`n`$ names $`x`$. The reading is
+  $`\nu(w,b)\wedge\nu(y,m)`$.
+- *Reading B* adds one subset $`P\subseteq T`$, the named things. The reading is
+  $`b\notin P\wedge m\in P`$.
+
+The two formulas have $`b`$ and $`m`$ in common and nothing else. Whether the readings are
+equivalent cannot even be asked until something relates $`\nu`$ to $`P`$.
+
+**What each reading says about the two things.**
+
+- **P1** (`readingA_free`, `readingA_allows_one`). Reading A puts no condition on $`b`$ and
+  $`m`$: for every $`(T,b,m)`$ there are $`w,y,\nu`$ for which it holds. It is consistent with
+  $`b=m`$ and $`w\neq y`$, one thing under two names.
+- **P2** (`readingB_separates`, `readingB_possible_iff`). Reading B implies $`b\neq m`$, since
+  $`b\notin P`$ and $`m\in P`$. Conversely, if $`b\neq m`$ then $`P=\{m\}`$ makes it hold. So
+  reading B can be added to $`(T,b,m)`$ if and only if $`b\neq m`$.
+
+Written this way, reading B separates the beginning from the mother and reading A does not.
+
+**The two readings side by side.** Take both vocabularies over the same $`(T,b,m)`$. The
+relation between the readings depends on what is assumed to link $`\nu`$ and $`P`$.
+
+| Linking assumption | Relation between the readings | |
+|---|---|---|
+| none | independent | P3 |
+| $`x\in P\iff\exists n,\ \nu(n,x)`$: to be named is to have a name | A refutes B | P4 |
+| $`x\in P\iff\exists n\neq w,\ \nu(n,x)`$: 無 does not count as a name | A implies B under two side conditions; B does not imply A | P5 |
+
+- **P3** (`independent`). With no linking assumption, each of the four combinations of reading
+  A true or false and reading B true or false has a model on two points.
+- **P4** (`plain_bridge_clash`, `plain_bridge_possible`). Under the first assumption reading A
+  implies that reading B fails: $`\nu(w,b)`$ gives $`b\in P`$. Calling the beginning 無 gives
+  it a name. The assumption and reading A have a common model, so the statement is not vacuous.
+- **P5** (`nameless_iff_only_wu`, `wu_is_no_name_agree`, `wu_is_no_name_possible`,
+  `no_way_back`). Under the second assumption, $`b\notin P`$ if and only if nothing other than
+  $`w`$ names $`b`$. So if nothing other than $`w`$ names $`b`$, and $`y\neq w`$, then reading
+  A implies reading B. These hypotheses have a common model. The converse fails: there is a
+  model of the assumption in which reading B holds and reading A does not.
+
+**Reading B with two objects.**
+
+- **P6** (`readingB'_free`). Reading B can also be written with 無名 and 有名 as two elements
+  $`a,c\in T`$, as $`a=b\wedge c=m`$. For every $`(T,b,m)`$ there are such $`a`$ and $`c`$. In
+  this form the reading says nothing until something relates $`a`$ to namelessness.
+
+**Conclusion.** Whether the two punctuations agree, conflict or are independent is decided by
+the linking assumption, and the linking assumption is not in the text.
+
+**Remark (the statements are a choice).** Definition 5 is one way of writing each reading, and
+the two linking assumptions are two among many. The header of
+[`Dao42/Chapter1.lean`](Dao42/Chapter1.lean) records where the two vocabularies come from. As in
+Section 6, Lean checks P1–P6 and cannot check that Definition 5 is what the line means.

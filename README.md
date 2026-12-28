@@ -183,6 +183,50 @@ quaternions. The unit $`j`$ is not generated from $`1`$ and $`i`$.
 
 One 生 All things, and Dao 生 All things for every Dao.
 
+### Theorem 7 (Order)
+
+**Casting is the last operation.** Let the units $`1`$ and $`i`$ be posited, and let each of
+difference, ratio and casting be in force or not. The eight systems generate the following.
+
+| Difference | Ratio | Without casting | With casting |
+| :--- | :--- | :--- | :--- |
+| not in force | not in force | $`\{1, i\}`$ | $`\{1, i\}`$ |
+| not in force | in force | $`\{1, -1, i, -i\}`$ | $`\{1, -1, i, -i\}`$ |
+| in force | not in force | $`\mathbb{Z}[i]`$ | $`\mathbb{Z}[i]`$ |
+| in force | in force | $`\mathbb{Q}(i)`$ | $`\mathbb{C}`$ |
+
+1. In the first three rows casting generates nothing.
+2. In the fourth row it generates every number that was missing.
+3. Consequently, of the six orders in which difference, ratio and casting can be brought into
+   force, exactly two generate a new number at every step: difference, ratio, casting, which
+   is the order of the conjecture, and ratio, difference, casting. In both, casting is last.
+
+**Remark.** The position of casting is forced. The order of difference and ratio is not: along
+the second order the new numbers are $`-i`$, $`0`$ and $`\sqrt2`$.
+
+**Remark.** Ratio alone generates exactly the Gaussian integers of absolute value $`1`$.
+
+### Theorem 8 (The twin on three axes)
+
+**On three axes $`i`$ is turned into its twin.** Let the units $`1, i, j`$ be posited. For real
+$`\theta`$ let $`u_\theta=\cos(\theta/2)+\sin(\theta/2)\,j`$ and
+$`T_\theta(x)=u_\theta\,x\,u_\theta^{-1}`$.
+
+1. Every $`T_\theta`$ respects difference, ratio and casting, and $`T_\theta(1)=1`$.
+2. For every $`x`$ the map $`\theta\mapsto T_\theta(x)`$ is continuous.
+3. $`T_0`$ is the identity.
+4. $`T_\pi(a+bi)=a-bi`$ for all real $`a`$ and $`b`$. In particular $`T_\pi(i)=-i`$.
+
+**Remark.** On two axes the identity and the twin $`i\leftrightarrow -i`$ are the only such
+maps, and nothing lies between them. On three axes they are the two ends of one continuous
+family.
+
+**Remark.** The third axis is obtained at the cost of commutativity (Theorem 5). That same
+failure of commutativity is what makes $`x\mapsto u\,x\,u^{-1}`$ a nontrivial map.
+
+**Remark.** Quaternion conjugation does not respect ratio. On three axes the twin extends as a
+turn, not as conjugation.
+
 ### Summary Map
 
 | Claim | What holds | Lean theorem |
@@ -202,6 +246,12 @@ One 生 All things, and Dao 生 All things for every Dao.
 | **Further axes** | units $`1, i, j`$ generate $`\mathbb{H}`$; $`j`$ is not generated from $`1, i`$ | `three_axes`, `j_not_from_one_i` |
 | Cost of the third axis | $`ij\neq ji`$ | `price_of_the_third_axis` |
 | Composition | One 生 All things; Dao 生 All things | `one_all`, `dao_all` |
+| **Order** | casting generates a new number only when difference and ratio are both in force | `cast_must_be_last` |
+| The eight systems | what each combination of difference, ratio and casting generates | `one_iff`, `ratio_iff`, `two_iff`, `three_iff`, `oneCast_iff`, `ratioCast_iff`, `twoCast_iff` |
+| The two strict orders | difference, ratio, casting; and ratio, difference, casting | `road_differ_first`, `road_ratio_first` |
+| Ratio alone | exactly the Gaussian integers on the unit circle | `fourUnits_eq` |
+| **The twin on three axes** | a continuous family of maps respecting the operations, from the identity to the twin | `twin_by_turning`, `turn_pi_plane` |
+| Conjugation on three axes | does not respect ratio | `star_not_respects_ratio` |
 
 ---
 
@@ -244,7 +294,12 @@ development, with definitions and proofs:
 - **Cauchy's functional equation**, without a separate passage from the integers to the
   rationals to the reals;
 - the classical theorems underlying the reading: a single generator for addition against
-  infinitely many primes for multiplication, unique factorization, and Ostrowski's theorem.
+  infinitely many primes for multiplication, unique factorization, and Ostrowski's theorem;
+- apart from the model, a line whose **punctuation is disputed**: the second line of chapter 1,
+  無名天地之始有名萬物之母, written as a formula under each of its two punctuations. The two
+  formulas have nothing in common beyond the two things spoken of. Whether they agree,
+  conflict or are independent is decided by an assumption linking them, and that assumption is
+  not in the text.
 
 ---
 
@@ -260,6 +315,12 @@ development, with definitions and proofs:
   $`i \leftrightarrow -i`$, Cauchy's functional equation.
 - [`Dao42/Supplement.lean`](Dao42/Supplement.lean) — primes, unique factorization, Ostrowski,
   adjunction of $`i`$.
+- [`Dao42/Order.lean`](Dao42/Order.lean) — the eight combinations of operations, casting last,
+  the two strict orders.
+- [`Dao42/Turning.lean`](Dao42/Turning.lean) — turns of the quaternions, the twin reached by
+  turning.
+- [`Dao42/Chapter1.lean`](Dao42/Chapter1.lean) — the second line of chapter 1 under its two
+  punctuations. It imports none of the other files.
 - [`REFERENCE.md`](REFERENCE.md), [`reference.pdf`](reference.pdf) — the technical reference.
 - [`Proof-of-the-Dao-De-Jing-42-Conjecture.pdf`](Proof-of-the-Dao-De-Jing-42-Conjecture.pdf) —
   this article, typeset.
